@@ -61,7 +61,7 @@ def get_project_details(db: Session, project_id: UUID) -> dict:
     for m in project.members:
         if m.user:
             members.append({
-                "user_id": m.user_id,
+                "user_id": str(m.user_id),
                 "name": m.user.name,
                 "email": m.user.email,
                 "role": m.role.value if hasattr(m.role, 'value') else m.role,
