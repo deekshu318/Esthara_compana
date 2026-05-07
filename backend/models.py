@@ -10,6 +10,10 @@ class UserRole(str, enum.Enum):
     ADMIN = "admin"
     MEMBER = "member"
 
+class ProjectMemberRole(str, enum.Enum):
+    ADMIN = "admin"
+    MEMBER = "member"
+
 class ProjectStatus(str, enum.Enum):
     ACTIVE = "active"
     ARCHIVED = "archived"
@@ -61,7 +65,7 @@ class ProjectMember(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     project_id = Column(UUID(as_uuid=True), ForeignKey("projects.id"))
     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id"))
-    role = Column(Enum(UserRole), default=UserRole.MEMBER)
+    role = Column(Enum(ProjectMemberRole), default=ProjectMemberRole.MEMBER)
     joined_at = Column(DateTime(timezone=True), server_default=func.now())
 
     project = relationship("Project", back_populates="members")

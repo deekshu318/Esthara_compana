@@ -80,3 +80,26 @@ function renderSidebar() {
 window.renderHeader = renderHeader;
 window.renderSidebar = renderSidebar;
 window.handleLogout = handleLogout;
+
+// Helpers
+window.statusLabel = (status) => {
+    return status.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+};
+
+window.formatDate = (dateStr) => {
+    if (!dateStr) return 'No date';
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+};
+
+window.debounce = (func, wait) => {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+};

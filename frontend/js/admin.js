@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             `;
 
             // Render Chart
+            taskChart.innerHTML = '';
             const total = stats.total_tasks || 1;
             renderBar('To Do', (stats.tasks_by_status?.todo || 0), total, '#64748b');
             renderBar('In Progress', (stats.tasks_by_status?.in_progress || 0), total, 'var(--accent)');

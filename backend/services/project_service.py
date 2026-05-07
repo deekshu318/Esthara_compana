@@ -17,7 +17,7 @@ def create_project(db: Session, project_in: schemas.ProjectCreate, owner_id: UUI
     db_member = models.ProjectMember(
         project_id=db_project.id,
         user_id=owner_id,
-        role=models.UserRole.ADMIN
+        role=models.ProjectMemberRole.ADMIN
     )
     db.add(db_member)
     db.commit()
@@ -63,8 +63,8 @@ def get_project_details(db: Session, project_id: UUID) -> dict:
             "user_id": m.user_id,
             "name": m.user.name,
             "email": m.user.email,
-            "role": m.role,
-            "joined_at": m.joined_at
+            "role": m.role.value if hasattr(m.role, 'value') else m.role,
+            "joined_at": m.joined_at.isoformat() if m.joined_at else None
         })
         
     todo_count = db.query(models.Task).filter(models.Task.project_id == project_id, models.Task.status == models.TaskStatus.TODO).count()
@@ -104,7 +104,7 @@ def delete_project(db: Session, project_id: UUID) -> bool:
     db.commit()
     return True
 
-def add_member(db: Session, project_id: UUID, email: str, role: models.UserRole) -> Optional[models.ProjectMember]:
+def add_member(db: Session, project_id: UUID, email: str, role: models.ProjectMemberRole) -> Optional[models.ProjectMember]:
     user = db.query(models.User).filter(models.User.email == email).first()
     if not user:
         return "user_not_found"
@@ -143,7 +143,7 @@ def remove_member(db: Session, project_id: UUID, user_id: UUID) -> str:
     db.commit()
     return "success"
 
-def update_member_role(db: Session, project_id: UUID, user_id: UUID, role: models.UserRole) -> bool:
+def update_member_role(db: Session, project_id: UUID, user_id: UUID, role: models.ProjectMemberRole) -> bool:
     db_member = db.query(models.ProjectMember).filter(
         models.ProjectMember.project_id == project_id,
         models.ProjectMember.user_id == user_id

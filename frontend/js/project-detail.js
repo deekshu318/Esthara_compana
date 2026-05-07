@@ -226,7 +226,32 @@ document.addEventListener('DOMContentLoaded', async () => {
         loadTasks();
     };
 
-    // Member Handlers
+    window.loadMembers = () => {
+        if (!projectData || !projectData.members) return;
+        
+        membersList.innerHTML = projectData.members.map(m => `
+            <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 40px; height: 40px; background: var(--bg-hover); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">
+                        ${m.name.charAt(0)}
+                    </div>
+                    <div>
+                        <div style="font-weight: 600;">${m.name}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">${m.email}</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span class="badge badge-${m.role}">${m.role}</span>
+                    ${isProjectAdmin && m.user_id !== projectData.owner_id ? `
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-ghost" style="padding: 4px; border: none;" onclick="toggleMemberRole('${m.user_id}', '${m.role}')" title="Toggle Role">🔄</button>
+                            <button class="btn btn-ghost" style="padding: 4px; border: none; color: var(--danger);" onclick="removeMember('${m.user_id}')" title="Remove Member">🗑️</button>
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+        `).join('');
+    };
     addMemberForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const email = document.getElementById('m-email').value;

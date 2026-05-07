@@ -14,7 +14,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     async function loadProjects() {
         try {
-            const projects = await api.get('/projects/');
+            const data = await api.get('/projects/');
+            const projects = data.items || [];
             
             projectsGrid.innerHTML = projects.map(p => {
                 const total = p.task_counts ? (p.task_counts.todo + p.task_counts.in_progress + p.task_counts.done) : 0;
