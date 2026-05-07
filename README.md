@@ -1,3 +1,12 @@
+---
+title: Ethara SaaS
+emoji: 🚀
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+pinned: false
+---
+
 # 🚀 Ethara - Modern Project Management Platform
 
 Ethara is a production-ready, full-stack project management system built with a focus on speed, security, and a premium developer experience. It features a robust FastAPI backend and a sleek, glassmorphic vanilla JavaScript frontend.
