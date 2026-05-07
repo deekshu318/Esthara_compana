@@ -19,8 +19,8 @@ function renderHeader() {
 
     header.innerHTML = `
         <div style="display: flex; align-items: center; gap: 12px;">
-            <div style="width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800;">E</div>
-            <span style="font-family: 'Syne'; font-weight: 700; font-size: 1.25rem;">Ethara</span>
+            <div style="width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--bg-base);">T</div>
+            <span style="font-family: 'Syne'; font-weight: 700; font-size: 1.25rem;">Taskr<span style="color: var(--accent);">a</span></span>
         </div>
         <div style="display: flex; align-items: center; gap: 24px;">
             <div style="display: flex; align-items: center; gap: 12px;">
@@ -70,7 +70,7 @@ function renderSidebar() {
             `).join('')}
         </div>
         <div style="padding: 24px; border-top: 1px solid var(--border);">
-            <div style="font-size: 0.75rem; color: var(--text-muted);">© 2026 Ethara Project</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">© 2026 Taskra Project</div>
         </div>
     `;
 
