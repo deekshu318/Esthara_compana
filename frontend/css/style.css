@@ -505,3 +505,81 @@ h1, h2, h3, h4, .font-heading {
     }
     .bento-item { grid-column: span 1 !important; grid-row: span 1 !important; height: 300px; }
 }
+
+/* Ecosystem Visualization */
+.ecosystem-container {
+    height: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.eco-center {
+    width: 120px;
+    height: 120px;
+    background: var(--accent);
+    color: var(--bg-base);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    z-index: 10;
+    box-shadow: 0 0 50px var(--accent-dim);
+}
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ring-1 { width: 300px; height: 300px; animation: orbit-cw 18s linear infinite; }
+.ring-2 { width: 500px; height: 500px; animation: orbit-ccw 28s linear infinite; border-style: solid; }
+.ring-3 { width: 700px; height: 700px; animation: orbit-cw 40s linear infinite; border: 1px dashed rgba(200, 245, 66, 0.3); }
+
+@keyframes orbit-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes orbit-ccw { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+.node {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.node svg { width: 20px; height: 20px; fill: var(--text-main); }
+
+/* Counter-rotation to keep nodes upright */
+.ring-1 .node { animation: counter-orbit-cw 18s linear infinite; }
+.ring-2 .node { animation: counter-orbit-ccw 28s linear infinite; }
+.ring-3 .node { animation: counter-orbit-cw 40s linear infinite; }
+
+@keyframes counter-orbit-cw { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+@keyframes counter-orbit-ccw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Node positions on rings */
+.node:nth-child(1) { top: -24px; }
+.node:nth-child(2) { bottom: -24px; }
+.node:nth-child(3) { left: -24px; }
+.node:nth-child(4) { right: -24px; }
+
+/* 3D Tilt Utility */
+.tilt-card {
+    transition: transform 0.1s ease-out;
+    transform-style: preserve-3d;
+}
