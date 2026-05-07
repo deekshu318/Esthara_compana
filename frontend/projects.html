@@ -6,24 +6,30 @@
     <title>Taskra - Projects</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
-    <div class="main-content">
-        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px;">
-            <div>
-                <h1>Projects</h1>
-                <p style="color: var(--text-muted);">Manage and monitor your ongoing work.</p>
-            </div>
-            <button class="btn btn-primary" onclick="openModal('project-modal')">
-                <span>+</span> New Project
-            </button>
-        </header>
+<body style="cursor: none;">
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar-container"></aside>
+        
+        <main class="content-area">
+            <header class="header" id="header-container"></header>
 
-        <div id="projects-grid" class="table-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
-            <!-- Skeleton items -->
-            <div class="card skeleton" style="height: 200px;"></div>
-            <div class="card skeleton" style="height: 200px;"></div>
-            <div class="card skeleton" style="height: 200px;"></div>
-        </div>
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px;">
+                <div>
+                    <h1>Projects</h1>
+                    <p style="color: var(--text-muted);">Manage and monitor your ongoing work.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('project-modal')">
+                    <span>+</span> New Project
+                </button>
+            </header>
+
+            <div id="projects-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+                <!-- Skeleton items -->
+                <div class="card skeleton" style="height: 200px;"></div>
+                <div class="card skeleton" style="height: 200px;"></div>
+                <div class="card skeleton" style="height: 200px;"></div>
+            </div>
+        </main>
     </div>
 
     <!-- New Project Modal -->
@@ -31,13 +37,11 @@
         <div class="card modal">
             <h2 class="font-heading" style="margin-bottom: 24px;">Create New Project</h2>
             <form id="project-form">
-                <div class="input-group">
-                    <label class="input-label">Project Name</label>
-                    <input type="text" id="p-name" class="input" required placeholder="e.g. Website Redesign">
+                <div class="input-field-container">
+                    <input type="text" id="p-name" class="auth-input" required placeholder="Project Name (e.g. Website Redesign)">
                 </div>
-                <div class="input-group">
-                    <label class="input-label">Description</label>
-                    <textarea id="p-desc" class="input" rows="3" placeholder="What is this project about?"></textarea>
+                <div class="input-field-container">
+                    <textarea id="p-desc" class="auth-input" rows="3" placeholder="What is this project about?"></textarea>
                 </div>
                 <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 32px;">
                     <button type="button" class="btn btn-ghost" onclick="closeModal('project-modal')">Cancel</button>

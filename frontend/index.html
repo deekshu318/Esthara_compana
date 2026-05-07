@@ -16,8 +16,10 @@
         <div style="font-family: 'Syne'; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.05em;">TASKR<span style="color: var(--accent);">A</span></div>
         <div style="display: flex; gap: 40px; align-items: center;">
             <a href="#features" style="text-decoration: none; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">Product</a>
+            <a href="#ecosystem" style="text-decoration: none; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">How it works</a>
             <a href="#pricing" style="text-decoration: none; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">Pricing</a>
-            <a href="#auth" class="btn btn-primary btn-pill" style="padding: 8px 24px; font-size: 0.75rem;">Start Shipping</a>
+            <a href="#auth" style="text-decoration: none; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;">Sign in</a>
+            <a href="#auth" class="btn btn-primary btn-pill" style="padding: 8px 24px; font-size: 0.8rem;">Start Shipping</a>
         </div>
     </nav>
 
@@ -142,7 +144,7 @@
     </section>
 
     <!-- Ecosystem Visualization -->
-    <section class="landing-section reveal">
+    <section id="ecosystem" class="landing-section reveal">
         <h2 class="font-heading" style="font-size: 3rem; text-align: center; margin-bottom: 24px;">THE <span style="color: var(--accent);">ECOSYSTEM.</span></h2>
         <div class="ecosystem-container reveal-stagger">
             <div class="eco-center tilt-card">TASKR<span style="color: var(--bg-base);">A</span></div>
@@ -193,13 +195,22 @@
             <div class="card reveal-stagger" style="background: var(--bg-surface); padding: 48px; border-radius: var(--radius-lg); text-align: center;">
                 <h3 class="font-heading" style="font-size: 1.5rem;">FREE</h3>
                 <div style="font-size: 3rem; font-weight: 800; margin: 24px 0;">$0</div>
-                <p style="color: var(--text-muted); margin-bottom: 32px;">For small teams just trying to ship something.</p>
+                <ul style="list-style: none; padding: 0; margin-bottom: 32px; text-align: left; color: var(--text-muted); font-size: 0.9rem;">
+                    <li style="margin-bottom: 12px;">✓ 3 Active Projects</li>
+                    <li style="margin-bottom: 12px;">✓ Unlimited Team Members</li>
+                    <li style="margin-bottom: 12px;">✓ Basic Analytics</li>
+                </ul>
                 <a href="#auth" class="btn btn-ghost btn-pill" style="width: 100%;">Start for free</a>
             </div>
             <div class="card reveal-stagger" style="background: var(--bg-surface); padding: 48px; border-radius: var(--radius-lg); text-align: center; border: 1px solid var(--accent);">
                 <h3 class="font-heading" style="font-size: 1.5rem;">PRO</h3>
                 <div style="font-size: 3rem; font-weight: 800; margin: 24px 0;">$9</div>
-                <p style="color: var(--text-muted); margin-bottom: 32px;">Scale your team without checking your bank account every time you hire someone.</p>
+                <ul style="list-style: none; padding: 0; margin-bottom: 32px; text-align: left; color: var(--text-muted); font-size: 0.9rem;">
+                    <li style="margin-bottom: 12px;">✓ Unlimited Projects</li>
+                    <li style="margin-bottom: 12px;">✓ Precision Analytics</li>
+                    <li style="margin-bottom: 12px;">✓ Priority Support</li>
+                    <li style="margin-bottom: 12px;">✓ Advanced Security</li>
+                </ul>
                 <a href="#auth" class="btn btn-primary btn-pill" style="width: 100%;">Get the pro version</a>
             </div>
         </div>
@@ -207,7 +218,7 @@
 
     <!-- Footer Auth -->
     <section id="auth" class="landing-section reveal" style="background: var(--bg-surface);">
-        <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 480px; gap: 80px; align-items: center;">
+        <div class="auth-grid-container">
             <div class="reveal-stagger">
                 <h2 class="font-heading" style="font-size: 4rem; margin-bottom: 24px; line-height: 1;">STOP THE <br><span style="color: var(--accent);">SPREADSHEETS.</span></h2>
                 <p style="color: var(--text-muted); font-size: 1.25rem; max-width: 450px;">Join the teams that are moving faster than the competition. Sign up in 30 seconds.</p>
@@ -221,6 +232,7 @@
 
                 <!-- Login Form -->
                 <div id="login-form" class="auth-form active">
+                    <div id="login-error" style="color: var(--danger); font-size: 0.8rem; margin-bottom: 16px; display: none; padding: 12px; background: rgba(255, 71, 87, 0.1); border-radius: 8px; border: 1px solid var(--danger);"></div>
                     <form id="login-form-element">
                         <div class="input-field-container">
                             <input type="email" id="login-email" class="auth-input" required placeholder="Identity (Email)">
@@ -245,6 +257,7 @@
 
                 <!-- Register Form -->
                 <div id="register-form" class="auth-form" style="display: none;">
+                    <div id="register-error" style="color: var(--danger); font-size: 0.8rem; margin-bottom: 16px; display: none; padding: 12px; background: rgba(255, 71, 87, 0.1); border-radius: 8px; border: 1px solid var(--danger);"></div>
                     <form id="register-form-element">
                         <div class="input-field-container">
                             <input type="text" id="reg-name" class="auth-input" required placeholder="Full Name">
@@ -267,6 +280,44 @@
             </div>
         </div>
     </section>
+
+    <!-- Footer -->
+    <footer style="padding: 80px 5%; border-top: 1px solid var(--border); background: var(--bg-base);">
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 64px;">
+            <div>
+                <div style="font-family: 'Syne'; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.05em; margin-bottom: 24px;">TASKR<span style="color: var(--accent);">A</span></div>
+                <p style="color: var(--text-muted); line-height: 1.6; max-width: 300px;">Engineering project management for teams that ship. No fluff, just results.</p>
+            </div>
+            <div>
+                <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px;">Product</h4>
+                <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="#features" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Features</a></li>
+                    <li><a href="#pricing" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Pricing</a></li>
+                    <li><a href="#ecosystem" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Ecosystem</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px;">Legal</h4>
+                <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Privacy</a></li>
+                    <li><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Terms</a></li>
+                    <li><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Security</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px;">Connect</h4>
+                <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px;">
+                    <li><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Twitter / X</a></li>
+                    <li><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">GitHub</a></li>
+                    <li><a href="#" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">Discord</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="max-width: 1200px; margin: 80px auto 0; padding-top: 32px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 0.8rem;">
+            <div>© 2026 TASKRA. ALL RIGHTS RESERVED.</div>
+            <div>BUILT BY <span style="color: white; font-weight: 700;">ANTIGRAVITY</span></div>
+        </div>
+    </footer>
 
     <script src="/static/js/api.js"></script>
     <script src="/static/js/auth.js"></script>
@@ -334,13 +385,17 @@
             const counters = document.querySelectorAll('.stat-number');
             counters.forEach(c => {
                 const target = +c.dataset.target;
+                let current = 0;
+                const duration = 2000;
+                const steps = 60;
+                const increment = target / steps;
+                const interval = duration / steps;
+
                 const update = () => {
-                    const count = +c.innerText.replace(/,/g, '').replace('%', '').replace('/7', '');
-                    const inc = target / 100;
-                    if (count < target) {
-                        const next = Math.ceil(count + inc);
-                        c.innerText = next > target ? target.toLocaleString() : next.toLocaleString();
-                        setTimeout(update, 20);
+                    current += increment;
+                    if (current < target) {
+                        c.innerText = Math.ceil(current).toLocaleString();
+                        setTimeout(update, interval);
                     } else {
                         c.innerText = target.toLocaleString();
                         if (target === 99) c.innerText += '%';

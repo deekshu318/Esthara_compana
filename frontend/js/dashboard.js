@@ -1,84 +1,72 @@
+// Dashboard Logic
 document.addEventListener('DOMContentLoaded', async () => {
-    auth.requireAuth();
-    renderHeader();
-    renderSidebar();
-
-    const user = auth.getUser();
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
     const greetingEl = document.getElementById('greeting');
     const dateEl = document.getElementById('current-date');
     const statsGrid = document.getElementById('stats-grid');
     const tasksList = document.getElementById('my-tasks-list');
 
+    if (!greetingEl) return;
+
     // Update Greeting
     const hour = new Date().getHours();
     const timeGreeting = hour < 12 ? 'morning' : (hour < 18 ? 'afternoon' : 'evening');
-    greetingEl.textContent = `Good ${timeGreeting}, ${user.name.split(' ')[0]}`;
+    greetingEl.textContent = `Good ${timeGreeting}, ${user.name?.split(' ')[0] || 'User'}`;
     dateEl.textContent = new Date().toLocaleDateString('en-US', { 
         weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' 
     });
 
     async function loadDashboard() {
-        const CACHE_KEY = `dashboard_stats_${user.id}`;
-        const cachedData = localStorage.getItem(CACHE_KEY);
-        const now = Date.now();
-
-        if (cachedData) {
-            const { data, timestamp } = JSON.parse(cachedData);
-            if (now - timestamp < 60000) { // 60s cache
-                renderStats(data);
-                renderTasks(data.my_tasks);
-                // Still fetch in background to refresh
-                fetchAndCache(CACHE_KEY);
-                return;
-            }
-        }
-
-        await fetchAndCache(CACHE_KEY);
-    }
-
-    async function fetchAndCache(key) {
         try {
             const data = await api.get('/dashboard/stats');
-            localStorage.setItem(key, JSON.stringify({ data, timestamp: Date.now() }));
             renderStats(data);
             renderTasks(data.my_tasks);
-        } catch (err) {}
+        } catch (err) {
+            console.error('Dashboard load failed:', err);
+        }
     }
 
     function renderStats(stats) {
         statsGrid.innerHTML = `
-            <div class="card stat-card">
-                <span class="label">Total Projects</span>
-                <span class="number">${stats.total_projects}</span>
+            <div class="card stat-card tilt-card">
+                <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Total Projects</div>
+                <div style="font-size: 2.5rem; font-weight: 800;">${stats.total_projects}</div>
             </div>
-            <div class="card stat-card">
-                <span class="label">Total Tasks</span>
-                <span class="number">${stats.total_tasks}</span>
+            <div class="card stat-card tilt-card">
+                <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Total Tasks</div>
+                <div style="font-size: 2.5rem; font-weight: 800;">${stats.total_tasks}</div>
             </div>
-            <div class="card stat-card">
-                <span class="label">In Progress</span>
-                <span class="number">${stats.tasks_by_status.in_progress}</span>
+            <div class="card stat-card tilt-card">
+                <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">In Progress</div>
+                <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent);">${stats.tasks_by_status.in_progress}</div>
             </div>
-            <div class="card stat-card">
-                <span class="label">Overdue</span>
-                <span class="number" style="color: var(--danger);">${stats.overdue_tasks}</span>
+            <div class="card stat-card tilt-card">
+                <div style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Overdue</div>
+                <div style="font-size: 2.5rem; font-weight: 800; color: var(--danger);">${stats.overdue_tasks}</div>
             </div>
         `;
     }
 
     function renderTasks(tasks) {
-        if (tasks.length === 0) {
-            tasksList.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 32px; color: var(--text-muted);">No tasks assigned to you.</td></tr>';
+        if (!tasks || tasks.length === 0) {
+            tasksList.innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 64px 24px;">
+                        <div style="color: var(--text-muted); margin-bottom: 16px;">No tasks assigned to you yet.</div>
+                        <a href="/projects" class="btn btn-ghost btn-pill">Explore Projects</a>
+                    </td>
+                </tr>
+            `;
         } else {
             tasksList.innerHTML = tasks.map(t => {
                 const isOverdue = t.due_date && new Date(t.due_date) < new Date() && t.status !== 'done';
                 return `
-                    <tr onclick="location.href='/project-detail.html?id=${t.project_id}'" style="cursor: pointer;">
+                    <tr onclick="location.href='/project-detail?id=${t.project_id}'" style="cursor: pointer;">
                         <td><div style="font-weight: 600;">${t.title}</div></td>
                         <td style="color: var(--text-muted); font-size: 0.85rem;">${t.project_name}</td>
-                        <td><span class="badge badge-${t.status}">${statusLabel(t.status)}</span></td>
-                        <td><span class="badge badge-${t.priority}">${t.priority}</span></td>
-                        <td style="color: ${isOverdue ? 'var(--danger)' : 'var(--text-muted)'}">${formatDate(t.due_date)}</td>
+                        <td><span class="badge badge-${t.status}">${t.status.toUpperCase()}</span></td>
+                        <td><span class="priority-${t.priority}">${t.priority.toUpperCase()}</span></td>
+                        <td style="color: ${isOverdue ? 'var(--danger)' : 'var(--text-muted)'}">${t.due_date ? new Date(t.due_date).toLocaleDateString() : '-'}</td>
                     </tr>
                 `;
             }).join('');

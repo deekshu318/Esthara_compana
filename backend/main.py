@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 # Rate Limiter
 limiter = Limiter(key_func=get_remote_address)
 
-app = FastAPI(title="Ethara API", version="1.0.0")
+app = FastAPI(title="Taskra API", version="1.0.0")
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
@@ -102,13 +102,13 @@ app.mount("/static/js", StaticFiles(directory=os.path.join(FRONTEND_DIR, "js")),
 # Startup
 @app.on_event("startup")
 async def startup_event():
-    # Run migrations
-    # try:
-    #     logger.info("Running database migrations...")
-    #     alembic_cfg = Config(os.path.join(os.path.dirname(__file__), "alembic.ini"))
-    #     command.upgrade(alembic_cfg, "head")
-    # except Exception as e:
-    #     logger.error(f"Migration error: {e}")
+    logger.info("Initializing system...")
+    try:
+        alembic_cfg = Config(os.path.join(os.path.dirname(__file__), "alembic.ini"))
+        command.upgrade(alembic_cfg, "head")
+        logger.info("Database migrations synchronized.")
+    except Exception as e:
+        logger.error(f"Migration sync failed: {e}")
 
     # Seed data
     db = SessionLocal()
