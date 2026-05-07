@@ -10,6 +10,10 @@ class UserRole(str, Enum):
     ADMIN = "admin"
     MEMBER = "member"
 
+class ProjectMemberRole(str, Enum):
+    ADMIN = "admin"
+    MEMBER = "member"
+
 class ProjectStatus(str, Enum):
     ACTIVE = "active"
     ARCHIVED = "archived"
@@ -125,17 +129,17 @@ class ProjectMemberOut(SanitizedModel):
     user_id: UUID
     name: str
     email: str
-    role: UserRole
+    role: ProjectMemberRole
     joined_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
 
 class ProjectMemberAdd(SanitizedModel):
     email: EmailStr
-    role: UserRole = UserRole.MEMBER
+    role: ProjectMemberRole = ProjectMemberRole.MEMBER
 
 class ProjectMemberUpdate(SanitizedModel):
-    role: UserRole
+    role: ProjectMemberRole
 
 # Pagination
 class PaginatedResponse(BaseModel):
