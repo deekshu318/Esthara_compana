@@ -16,11 +16,15 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./backend/
 COPY frontend/ ./frontend/
 
+# Copy entrypoint script
+COPY entrypoint.sh .
+RUN chmod +x entrypoint.sh
+
 # Set environment variables
 ENV PYTHONPATH=/app/backend
-ENV PORT=8000
 
-# Railway will provide the PORT env var
-EXPOSE 8000
+# Render/Railway/HF will provide the PORT env var, but HF defaults to 7860
+EXPOSE 7860
+ENV PORT=7860
 
-CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+ENTRYPOINT ["./entrypoint.sh"]
