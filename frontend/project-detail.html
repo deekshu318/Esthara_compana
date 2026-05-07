@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethara - Project Details</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .tabs { display: flex; gap: 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+        .tab { padding: 12px 0; cursor: pointer; color: var(--text-muted); font-weight: 600; position: relative; }
+        .tab.active { color: var(--accent-light); }
+        .tab.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--accent); }
+        
+        .fab {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 56px;
+            height: 56px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: var(--shadow-glow);
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s;
+            z-index: 100;
+        }
+        .fab:hover { transform: scale(1.1) rotate(90deg); }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <header style="margin-bottom: 32px;">
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 12px;">
+                <a href="/static/projects.html" style="text-decoration: none; color: var(--text-muted);">← Projects</a>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <h1 id="project-name" class="font-heading" contenteditable="false" style="font-size: 2.5rem; outline: none; border-radius: 4px; padding: 0 4px; transition: background 0.2s;">Loading...</h1>
+                    <div id="project-status-container" style="margin-top: 8px;"></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('tasks')">Tasks</div>
+            <div class="tab" onclick="switchTab('members')">Members</div>
+        </div>
+
+        <!-- Tasks Tab -->
+        <section id="tasks-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <div class="card" style="padding: 16px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; flex: 1; margin-right: 24px;">
+                    <select id="filter-status" class="input" style="width: auto; min-width: 140px;">
+                        <option value="">All Status</option>
+                        <option value="todo">To Do</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                    <select id="filter-priority" class="input" style="width: auto; min-width: 140px;">
+                        <option value="">All Priorities</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <label style="display: flex; align-items: center; gap: 8px; color: var(--text-muted); cursor: pointer;">
+                        <input type="checkbox" id="filter-overdue"> Overdue Only
+                    </label>
+                </div>
+                <div style="display: flex; background: var(--bg-surface); padding: 4px; border-radius: 8px; gap: 4px;">
+                    <button id="view-list-btn" class="btn btn-ghost active" style="padding: 8px 12px; font-size: 0.8rem; border: none;">List</button>
+                    <button id="view-board-btn" class="btn btn-ghost" style="padding: 8px 12px; font-size: 0.8rem; border: none;">Board</button>
+                </div>
+            </div>
+
+            <div id="list-view">
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Assignee</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Due Date</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="task-list">
+                            <!-- Tasks loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="board-view" style="display: none;">
+                <div class="kanban-board">
+                    <div class="kanban-column" data-status="todo">
+                        <div class="kanban-header">
+                            <h4 class="font-heading">To Do</h4>
+                            <span class="badge" id="todo-count">0</span>
+                        </div>
+                        <div class="kanban-tasks" id="tasks-todo"></div>
+                    </div>
+                    <div class="kanban-column" data-status="in_progress">
+                        <div class="kanban-header">
+                            <h4 class="font-heading">In Progress</h4>
+                            <span class="badge" id="inprogress-count">0</span>
+                        </div>
+                        <div class="kanban-tasks" id="tasks-in_progress"></div>
+                    </div>
+                    <div class="kanban-column" data-status="done">
+                        <div class="kanban-header">
+                            <h4 class="font-heading">Done</h4>
+                            <span class="badge" id="done-count">0</span>
+                        </div>
+                        <div class="kanban-tasks" id="tasks-done"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Members Tab -->
+        <section id="members-section" style="display: none;">
+            <div id="admin-add-member" style="display: none; margin-bottom: 32px;">
+                <div class="card">
+                    <h3 class="font-heading" style="margin-bottom: 16px;">Add Member</h3>
+                    <form id="add-member-form" style="display: flex; gap: 16px;">
+                        <input type="email" id="m-email" class="input" required placeholder="user@example.com" style="flex: 1;">
+                        <select id="m-role" class="input" style="width: 140px;">
+                            <option value="member">Member</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary">Invite</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div id="members-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;">
+                <!-- Members loaded here -->
+            </div>
+        </section>
+
+        <button class="fab" onclick="openTaskModal()">+</button>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal-overlay">
+        <div class="card modal">
+            <h2 id="task-modal-title" class="font-heading" style="margin-bottom: 24px;">Add Task</h2>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="input-group">
+                    <label class="input-label">Title</label>
+                    <input type="text" id="t-title" class="input" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Description</label>
+                    <textarea id="t-desc" class="input" rows="3"></textarea>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="input-group">
+                        <label class="input-label">Status</label>
+                        <select id="t-status" class="input">
+                            <option value="todo">To Do</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Priority</label>
+                        <select id="t-priority" class="input">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="input-group">
+                        <label class="input-label">Assignee</label>
+                        <select id="t-assignee" class="input">
+                            <option value="">Unassigned</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Due Date</label>
+                        <input type="date" id="t-due" class="input">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal('task-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/components.js"></script>
+    <script src="/static/js/project-detail.js"></script>
+</body>
+</html>

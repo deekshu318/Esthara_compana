@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethara - Projects</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="main-content">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px;">
+            <div>
+                <h1>Projects</h1>
+                <p style="color: var(--text-muted);">Manage and monitor your ongoing work.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('project-modal')">
+                <span>+</span> New Project
+            </button>
+        </header>
+
+        <div id="projects-grid" class="table-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+            <!-- Skeleton items -->
+            <div class="card skeleton" style="height: 200px;"></div>
+            <div class="card skeleton" style="height: 200px;"></div>
+            <div class="card skeleton" style="height: 200px;"></div>
+        </div>
+    </div>
+
+    <!-- New Project Modal -->
+    <div id="project-modal" class="modal-overlay">
+        <div class="card modal">
+            <h2 class="font-heading" style="margin-bottom: 24px;">Create New Project</h2>
+            <form id="project-form">
+                <div class="input-group">
+                    <label class="input-label">Project Name</label>
+                    <input type="text" id="p-name" class="input" required placeholder="e.g. Website Redesign">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Description</label>
+                    <textarea id="p-desc" class="input" rows="3" placeholder="What is this project about?"></textarea>
+                </div>
+                <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 32px;">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal('project-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/components.js"></script>
+    <script src="/static/js/projects.js"></script>
+</body>
+</html>

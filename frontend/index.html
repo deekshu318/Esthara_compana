@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethara - Project Management</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background-image: radial-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .auth-card-split {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .feature-panel {
+            background: linear-gradient(135deg, var(--bg-surface), var(--bg-base));
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .auth-panel {
+            padding: 48px;
+            background: var(--bg-card);
+        }
+
+        .tab-switcher {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            padding: 12px 0;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .tab-btn.active {
+            color: var(--accent-light);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .form-container {
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .demo-banner {
+            margin-top: 32px;
+            padding: 16px;
+            background: var(--accent-dim);
+            border-radius: 12px;
+            border: 1px solid var(--accent);
+        }
+
+        .strength-meter {
+            height: 4px;
+            width: 100%;
+            background: var(--bg-surface);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 900px) {
+            .auth-card-split {
+                grid-template-columns: 1fr;
+            }
+            .feature-panel {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card-split">
+            <!-- Left Side: Features -->
+            <div class="feature-panel">
+                <div style="font-size: 2.5rem; color: var(--accent-light); margin-bottom: 16px; font-weight: 800;" class="font-heading">Ethara</div>
+                <h1 style="font-size: 3rem; line-height: 1.1; margin-bottom: 24px;">Ship faster.<br>Together.</h1>
+                
+                <div style="display: flex; flex-direction: column; gap: 24px; margin-top: 32px;">
+                    <div style="display: flex; gap: 16px; align-items: flex-start;">
+                        <div style="padding: 10px; background: var(--accent-dim); border-radius: 10px; color: var(--accent-light);">⚡</div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 1.1rem;">Instant Insights</div>
+                            <p style="color: var(--text-muted);">Real-time tracking of project health and team velocity.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 16px; align-items: flex-start;">
+                        <div style="padding: 10px; background: var(--accent-dim); border-radius: 10px; color: var(--accent-light);">🛡️</div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 1.1rem;">Enterprise Security</div>
+                            <p style="color: var(--text-muted);">Role-based access control and secure JWT authentication.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 16px; align-items: flex-start;">
+                        <div style="padding: 10px; background: var(--accent-dim); border-radius: 10px; color: var(--accent-light);">🤝</div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 1.1rem;">Team Collaboration</div>
+                            <p style="color: var(--text-muted);">Assign tasks, manage memberships, and sync workflows.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Forms -->
+            <div class="auth-panel">
+                <div class="tab-switcher">
+                    <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                    <button class="tab-btn" onclick="switchTab('register')">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-form" class="form-container active">
+                    <form id="login-form-element">
+                        <div class="input-group">
+                            <label class="input-label">Email Address</label>
+                            <input type="email" id="login-email" class="input" required placeholder="name@company.com">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Password</label>
+                            <div style="position: relative;">
+                                <input type="password" id="login-password" class="input" required placeholder="••••••••">
+                                <button type="button" onclick="togglePassword('login-password')" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer;">👁️</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                    </form>
+
+                    <div class="demo-banner">
+                        <div style="font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; text-transform: uppercase;">Quick Access (Demo)</div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="btn" style="background: var(--bg-surface); padding: 6px 12px; font-size: 0.8rem;" onclick="prefillDemo('admin@demo.com', 'Admin123!')">Admin Account</button>
+                            <button class="btn" style="background: var(--bg-surface); padding: 6px 12px; font-size: 0.8rem;" onclick="prefillDemo('member@demo.com', 'Member123!')">Member Account</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-form" class="form-container">
+                    <form id="register-form-element">
+                        <div class="input-group">
+                            <label class="input-label">Full Name</label>
+                            <input type="text" id="reg-name" class="input" required placeholder="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Email Address</label>
+                            <input type="email" id="reg-email" class="input" required placeholder="john@example.com">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Password</label>
+                            <input type="password" id="reg-password" class="input" required placeholder="At least 8 chars + 1 digit">
+                            <div class="strength-meter">
+                                <div id="strength-bar" class="strength-bar"></div>
+                            </div>
+                            <div id="strength-text" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;"></div>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Confirm Password</label>
+                            <input type="password" id="reg-confirm" class="input" required placeholder="Re-enter password">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>
