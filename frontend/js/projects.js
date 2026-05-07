@@ -46,13 +46,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <div style="display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 0.85rem;">
                                 👥 <span>${p.member_count} members</span>
                             </div>
-                            <a href="/project-detail.html?id=${p.id}" style="color: var(--accent-light); font-weight: 600; text-decoration: none; font-size: 0.9rem;">Open →</a>
+                            <a href="/project-detail?id=${p.id}" style="color: var(--accent-light); font-weight: 600; text-decoration: none; font-size: 0.9rem;">Open →</a>
                         </div>
                     </div>
                 `;
             }).join('');
-
-            // Add hover effect via JS for dynamic elements if needed, or CSS handles it
         } catch (err) {
             console.error('Projects load failed', err);
         }

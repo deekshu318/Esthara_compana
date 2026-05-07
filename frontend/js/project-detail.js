@@ -76,8 +76,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         const priority = document.getElementById('filter-priority').value;
         const overdue = document.getElementById('filter-overdue').checked;
 
+        const params = {};
+        if (status) params.status = status;
+        if (priority) params.priority = priority;
+        if (overdue) params.overdue = overdue;
+
         try {
-            const tasks = await api.get(`/projects/${projectId}/tasks`, { status, priority, overdue });
+            const tasks = await api.get(`/projects/${projectId}/tasks`, params);
             if (currentView === 'list') {
                 renderListView(tasks);
             } else {
