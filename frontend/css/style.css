@@ -712,3 +712,107 @@ h1, h2, h3, h4, .font-heading {
     transition: transform 0.1s ease-out;
     transform-style: preserve-3d;
 }
+
+/* Auth Identity Terminal */
+.auth-card {
+    background: #141410 !important;
+    border-radius: 24px !important;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 48px !important;
+}
+
+.auth-tabs {
+    display: flex;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 6px;
+    border-radius: 99px;
+    margin-bottom: 40px;
+}
+
+.auth-tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px;
+    border-radius: 99px;
+    color: var(--text-muted);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.auth-tab-btn.active {
+    background: var(--accent);
+    color: var(--bg-base);
+}
+
+.input-field-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.auth-input {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: white !important;
+    padding: 16px !important;
+    border-radius: 14px !important;
+    width: 100%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.auth-input:focus {
+    outline: none;
+    background: rgba(200, 245, 66, 0.03) !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 25px rgba(200, 245, 66, 0.1) !important;
+}
+
+.auth-pass-toggle {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    z-index: 10;
+}
+
+.auth-pass-toggle:hover {
+    color: var(--accent);
+}
+
+.demo-fill-container {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-loading {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: 'Signing in...';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-base);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.reg-loading::after {
+    content: 'Creating account...';
+}
