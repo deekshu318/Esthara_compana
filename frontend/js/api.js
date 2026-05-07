@@ -89,6 +89,11 @@ const api = {
     put: (path, body) => request('PUT', path, body),
     patch: (path, body) => request('PATCH', path, body),
     del: (path) => request('DELETE', path),
+    
+    // Auth Specialized
+    login: (email, password) => request('POST', '/auth/login/json', { email, password }),
+    register: (email, password, name) => request('POST', '/auth/register', { email, password, name }),
+    getMe: () => request('GET', '/auth/me')
 };
 
 /**
