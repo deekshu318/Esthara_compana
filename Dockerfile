@@ -18,7 +18,7 @@ COPY frontend/ ./frontend/
 
 # Copy entrypoint script
 COPY entrypoint.sh .
-RUN chmod +x entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
 
 # Set environment variables
 ENV PYTHONPATH=/app/backend
@@ -27,4 +27,4 @@ ENV PYTHONPATH=/app/backend
 EXPOSE 7860
 ENV PORT=7860
 
-ENTRYPOINT ["./entrypoint.sh"]
+CMD ["/app/entrypoint.sh"]
