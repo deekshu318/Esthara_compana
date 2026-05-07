@@ -465,24 +465,42 @@ h1, h2, h3, h4, .font-heading {
     margin: 0 auto;
 }
 
-.marquee {
-    background: var(--accent);
-    color: var(--bg-base);
-    padding: 20px 0;
+.marquee-strip {
+    width: 100%;
+    background: var(--bg-base);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 24px 0;
     overflow: hidden;
     white-space: nowrap;
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    text-transform: uppercase;
-    font-size: 1.5rem;
+    position: relative;
+    z-index: 5;
 }
 
-.marquee-content {
+.marquee-inner {
     display: inline-block;
-    animation: marquee 20s linear infinite;
+    animation: marquee-scroll 24s linear infinite;
 }
 
-@keyframes marquee {
+.marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 48px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+}
+
+.marquee-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+@keyframes marquee-scroll {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
 }
