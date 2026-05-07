@@ -59,13 +59,14 @@ def get_project_details(db: Session, project_id: UUID) -> dict:
         
     members = []
     for m in project.members:
-        members.append({
-            "user_id": m.user_id,
-            "name": m.user.name,
-            "email": m.user.email,
-            "role": m.role.value if hasattr(m.role, 'value') else m.role,
-            "joined_at": m.joined_at.isoformat() if m.joined_at else None
-        })
+        if m.user:
+            members.append({
+                "user_id": m.user_id,
+                "name": m.user.name,
+                "email": m.user.email,
+                "role": m.role.value if hasattr(m.role, 'value') else m.role,
+                "joined_at": m.joined_at.isoformat() if m.joined_at else None
+            })
         
     todo_count = db.query(models.Task).filter(models.Task.project_id == project_id, models.Task.status == models.TaskStatus.TODO).count()
     ip_count = db.query(models.Task).filter(models.Task.project_id == project_id, models.Task.status == models.TaskStatus.IN_PROGRESS).count()
