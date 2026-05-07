@@ -17,7 +17,7 @@ def create_project(db: Session, project_in: schemas.ProjectCreate, owner_id: UUI
     db_member = models.ProjectMember(
         project_id=db_project.id,
         user_id=owner_id,
-        role=models.ProjectMemberRole.ADMIN
+        role=models.UserRole.ADMIN
     )
     db.add(db_member)
     db.commit()
@@ -104,7 +104,7 @@ def delete_project(db: Session, project_id: UUID) -> bool:
     db.commit()
     return True
 
-def add_member(db: Session, project_id: UUID, email: str, role: models.ProjectMemberRole) -> Optional[models.ProjectMember]:
+def add_member(db: Session, project_id: UUID, email: str, role: models.UserRole) -> Optional[models.ProjectMember]:
     user = db.query(models.User).filter(models.User.email == email).first()
     if not user:
         return "user_not_found"
@@ -143,7 +143,7 @@ def remove_member(db: Session, project_id: UUID, user_id: UUID) -> str:
     db.commit()
     return "success"
 
-def update_member_role(db: Session, project_id: UUID, user_id: UUID, role: models.ProjectMemberRole) -> bool:
+def update_member_role(db: Session, project_id: UUID, user_id: UUID, role: models.UserRole) -> bool:
     db_member = db.query(models.ProjectMember).filter(
         models.ProjectMember.project_id == project_id,
         models.ProjectMember.user_id == user_id
