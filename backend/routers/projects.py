@@ -61,10 +61,16 @@ def get_project(
     db: Session = Depends(get_db),
     _ = Depends(dependencies.get_project_member)
 ):
-    project_details = project_service.get_project_details(db, project_id)
-    if not project_details:
-        return wrap_response(False, message="Project not found", status_code=404)
-    return wrap_response(True, data=project_details)
+    try:
+        project_details = project_service.get_project_details(db, project_id)
+        if not project_details:
+            return wrap_response(False, message="Project not found", status_code=404)
+        return wrap_response(True, data=project_details)
+    except Exception as e:
+        import traceback
+        print(f"CRITICAL ERROR in get_project: {e}")
+        traceback.print_exc()
+        return wrap_response(False, message=str(e), status_code=500)
 
 @router.put("/{project_id}")
 def update_project(
