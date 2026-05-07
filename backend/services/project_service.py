@@ -39,7 +39,7 @@ def get_projects_for_user(db: Session, user_id: UUID) -> List[dict]:
         ip_count = db.query(models.Task).filter(models.Task.project_id == p.id, models.Task.status == models.TaskStatus.IN_PROGRESS).count()
         done_count = db.query(models.Task).filter(models.Task.project_id == p.id, models.Task.status == models.TaskStatus.DONE).count()
         
-        project_data = schemas.ProjectOut.model_validate(p).model_dump()
+        project_data = schemas.ProjectOut.model_validate(p).model_dump(mode='json')
         project_data.update({
             "member_count": member_count,
             "task_counts": {
@@ -47,7 +47,7 @@ def get_projects_for_user(db: Session, user_id: UUID) -> List[dict]:
                 "in_progress": ip_count,
                 "done": done_count
             },
-            "owner_name": p.owner.name
+            "owner_name": p.owner.name if p.owner else "Unknown"
         })
         result.append(project_data)
     return result
@@ -71,7 +71,7 @@ def get_project_details(db: Session, project_id: UUID) -> dict:
     ip_count = db.query(models.Task).filter(models.Task.project_id == project_id, models.Task.status == models.TaskStatus.IN_PROGRESS).count()
     done_count = db.query(models.Task).filter(models.Task.project_id == project_id, models.Task.status == models.TaskStatus.DONE).count()
     
-    project_data = schemas.ProjectOut.model_validate(project).model_dump()
+    project_data = schemas.ProjectOut.model_validate(project).model_dump(mode='json')
     project_data.update({
         "members": members,
         "member_count": len(members),
